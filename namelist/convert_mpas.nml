@@ -4,5 +4,6 @@
  nOznLevels  = 59
  nMonths     = 12
  nSoilLevels = 4
+ nSnowLevels = 3
  nIsobaricLev= 27
 /

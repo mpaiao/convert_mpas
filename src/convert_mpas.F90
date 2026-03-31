@@ -37,9 +37,10 @@ program convert_mpas
    integer :: nOznLevels = 59
    integer :: nMonths = 12
    integer :: nSoilLevels = 4
+   integer :: nSnowLevels = 3
    integer :: nIsobaricLev = 27
    character(len=20) :: verticalCoord = ''
-   namelist /config_convert_mpas/ verticalCoord, nVertLevels, nOznLevels, nMonths, nSoilLevels, nIsobaricLev
+   namelist /config_convert_mpas/ verticalCoord, nVertLevels, nOznLevels, nMonths, nSoilLevels, nSnowLevels, nIsobaricLev
 
    call timer_start(total_timer)
 
@@ -258,9 +259,9 @@ program convert_mpas
             if (can_remap_field(field) .and. &
                 should_remap_field(field, include_field_list, exclude_field_list)) then
                if (trim(verticalCoord) == 'Pressure') then
-                  stat = remap_field_dryrun(nIsobaricLev, nOznLevels, nSoilLevels, remap_info, field, target_field)
+                  stat = remap_field_dryrun(nIsobaricLev, nOznLevels, nSoilLevels, nSnowLevels, remap_info, field, target_field)
                else if (trim(verticalCoord) == 'MPAS_Model') then
-                  stat = remap_field_dryrun(nVertLevels, nOznLevels, nSoilLevels, remap_info, field, target_field)
+                  stat = remap_field_dryrun(nVertLevels, nOznLevels, nSoilLevels, nSnowLevels, remap_info, field, target_field)
                else
                   write (0, *) 'error at verticalCoord=', trim(verticalCoord)
                   stop 44

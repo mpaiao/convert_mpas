@@ -339,11 +339,11 @@ contains
 
    end function can_remap_field
 
-   integer function remap_field_dryrun(nVertLevels, nOznLevels, nSoilLevels, &
+   integer function remap_field_dryrun(nVertLevels, nOznLevels, nSoilLevels, nSnowLevels, &
                                        remap_info, src_field, dst_field) result(stat)
 
       implicit none
-      integer, intent(in) :: nVertLevels, nOznLevels, nSoilLevels
+      integer, intent(in) :: nVertLevels, nOznLevels, nSoilLevels, nSnowLevels
       type(remap_info_type), intent(in) :: remap_info
       type(input_field_type), intent(in) :: src_field
       type(target_field_type), intent(out) :: dst_field
@@ -399,6 +399,9 @@ contains
             else if (src_field%dimnames(idim) == 'nSoilLevels') then
                dst_field%dimlens(2 + idim) = nSoilLevels
                dst_field%dimnames(2 + idim) = 'level'
+            else if (src_field%dimnames(idim) == 'nSnowLevels') then
+               dst_field%dimlens(2 + idim) = nSnowLevels
+               dst_field%dimnames(2 + idim) = 'level'
             else
                dst_field%dimlens(2 + idim) = src_field%dimlens(idim)
                dst_field%dimnames(2 + idim) = src_field%dimnames(idim)
@@ -426,6 +429,9 @@ contains
                dst_field%dimnames(idim + 1) = 'level'
             else if (src_field%dimnames(idim) == 'nSoilLevels') then
                dst_field%dimlens(idim + 1) = nSoilLevels
+               dst_field%dimnames(idim + 1) = 'level'
+            else if (src_field%dimnames(idim) == 'nSnowLevels') then
+               dst_field%dimlens(idim + 1) = nSnowLevels
                dst_field%dimnames(idim + 1) = 'level'
             else
                dst_field%dimlens(idim + 1) = src_field%dimlens(idim)
